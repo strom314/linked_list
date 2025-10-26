@@ -1,5 +1,6 @@
 class LinkedList {
   firstNode = null;
+
   append(value) {
     let node = this.firstNode;
 
@@ -18,6 +19,16 @@ class LinkedList {
       node = node.nextNode;
     }
   }
+  prepend(value) {
+    if (this.firstNode === null) {
+      this.firstNode = new Node(value);
+      return;
+    }
+    let newNode = new Node(value);
+    newNode.nextNode = this.firstNode;
+    this.firstNode = newNode;
+  }
+
   toString() {
     let output = "";
     let node = this.firstNode;
@@ -46,5 +57,6 @@ list.append("ahoj");
 list.append("ako");
 list.append("sa");
 list.append("mas");
+list.prepend("pes");
 
 console.log(list.toString());
