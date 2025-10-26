@@ -1,5 +1,30 @@
 class LinkedList {
   firstNode = null;
+
+  contains(value) {
+    let node = this.firstNode;
+    while (node != null) {
+      if (node.value === value) {
+        return true;
+      }
+      node = node.nextNode;
+    }
+    return false;
+  }
+
+  pop() {
+    let node = this.firstNode;
+    if (node === null) {
+      return;
+    }
+    while (node.nextNode !== null) {
+      if (node.nextNode.nextNode === null) {
+        node.nextNode = null;
+        return;
+      }
+      node = node.nextNode;
+    }
+  }
   at(index) {
     let node = this.firstNode;
     if (node === null) {
@@ -103,7 +128,8 @@ list.append("mas");
 list.prepend("pes");
 
 console.log(list.toString());
-console.log(list.size);
-console.log(list.head);
-console.log(list.tail);
-console.log(list.at(2));
+
+list.pop();
+console.log(list.toString());
+console.log(list.contains("pes"));
+console.log(list.contains("noha"));
