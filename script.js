@@ -19,7 +19,7 @@ class LinkedList {
     }
   }
   toString() {
-    let output;
+    let output = "";
     let node = this.firstNode;
     if (node === null) {
       return "empty";
