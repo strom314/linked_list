@@ -12,6 +12,24 @@ class LinkedList {
     }
     return size;
   }
+  get head() {
+    if (this.firstNode === null) {
+      return null;
+    }
+    return this.firstNode.value;
+  }
+  get tail() {
+    let node = this.firstNode;
+    if (this.firstNode === null) {
+      return null;
+    }
+    while (node !== null) {
+      if (node.nextNode === null) {
+        return node.value;
+      }
+      node = node.nextNode;
+    }
+  }
   append(value) {
     let node = this.firstNode;
 
@@ -72,3 +90,5 @@ list.prepend("pes");
 
 console.log(list.toString());
 console.log(list.size);
+console.log(list.head);
+console.log(list.tail);
