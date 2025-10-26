@@ -1,6 +1,17 @@
 class LinkedList {
   firstNode = null;
-
+  get size() {
+    let size = 0;
+    if (this.firstNode === null) {
+      return 0;
+    }
+    let node = this.firstNode;
+    while (node !== null) {
+      size++;
+      node = node.nextNode;
+    }
+    return size;
+  }
   append(value) {
     let node = this.firstNode;
 
@@ -60,3 +71,4 @@ list.append("mas");
 list.prepend("pes");
 
 console.log(list.toString());
+console.log(list.size);
