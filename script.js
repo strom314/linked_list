@@ -1,5 +1,19 @@
 class LinkedList {
   firstNode = null;
+  at(index) {
+    let node = this.firstNode;
+    if (node === null) {
+      return null;
+    }
+    let c = 1;
+    while (node !== null) {
+      if (c === index) {
+        return node.value;
+      }
+      node = node.nextNode;
+      c++;
+    }
+  }
   get size() {
     let size = 0;
     if (this.firstNode === null) {
@@ -92,3 +106,4 @@ console.log(list.toString());
 console.log(list.size);
 console.log(list.head);
 console.log(list.tail);
+console.log(list.at(2));
